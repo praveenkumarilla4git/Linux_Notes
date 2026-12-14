@@ -91,3 +91,35 @@ debug mode:
 bash -x <filename.sh>
 +command
 expected output
+
+
+set -e --> if error occurs it stops script execution
+#!/bin/bash
+
+set -e
+
+echo "Step 1: Starting"
+
+mkdir demo_folder
+
+echo "Step 2: Folder Created"
+
+mkdir demo_folder
+
+echo "Step 3: Completed"
+set -u --> even if error occurs next steps will execute
+cat error_handling.sh 
+#!/bin/bash
+
+set -u
+
+echo "Step 1: Starting"
+
+mkdir demo_folder
+
+echo "Step 2: Folder Created"
+
+mkdir demo_folder
+
+echo "Step 3: Completed"
+[ec2-user@ip-172-31-30-81 ~]$ 
