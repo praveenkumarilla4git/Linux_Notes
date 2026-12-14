@@ -1,0 +1,93 @@
+STDOUT -- 0 > output.txt
+XXXXXX -- 1
+STDERR -- 2> error.txt
+
+command 1 file12 cat hi my name is file1 output1.txt --> eerors
+command 2 if file1 exist run file2
+command 3 file3 cat file3 and put in output3.txt
+command 4 file 4 cat file4 and put in output4.txt
+cat exisiting.txt exisiting1.txt > output.log 2> error.log
+
+
+success path > output
+error path 2> error.txt
+
+major 
+
+2> errror.log
+> output.log
+2>&1 ---> everythingintoout.log
+
+
+***********************************
+mkdir test
+mkdir test
+mkdir: cannot create directory ‘test’: File exist
+mkdir -p test
+
+
+[ec2-user@ip-172-31-30-81 test_app]$ ls
+index.html
+[ec2-user@ip-172-31-30-81 test_app]$ pwd
+/home/ec2-user/application/test_app/test_app
+[ec2-user@ip-172-31-30-81 test_app]$ cd
+[ec2-user@ip-172-31-30-81 ~]$ cd application/
+[ec2-user@ip-172-31-30-81 application]$ mkdir -p test_app && cd test_app && touch index.html && echo "Setup successful"
+Setup successful
+[ec2-user@ip-172-31-30-81 test_app]$ ls
+index.html  test_app
+[ec2-user@ip-172-31-30-81 test_app]$ cd test_app/
+[ec2-user@ip-172-31-30-81 test_app]$ ls
+index.html
+[ec2-user@ip-172-31-30-81 test_app]$ cd ..
+[ec2-user@ip-172-31-30-81 test_app]$ ls
+index.html  test_app
+[ec2-user@ip-172-31-30-81 test_app]$ cd ..
+[ec2-user@ip-172-31-30-81 application]$ ls
+app.py  test  test_app
+[ec2-user@ip-172-31-30-81 application]$ mkdir -p test_app && cd test_app && touch index.html && echo "Setup successful"
+Setup successful
+[ec2-user@ip-172-31-30-81 test_app]$ ls
+index.html  test_app
+[ec2-user@ip-172-31-30-81 test_app]$ 
+
+
+touch first.txt
+touch first.txt
+
+
+file creation --> if file is already exisitng I am not getting an error.
+
+
+[ec2-user@ip-172-31-30-81 test_app]$ sed 's/Linux/Shell/' practice.txt 
+DevOps DevSecOps DevSecAIOps
+DevOps DevSecOps DevSecAIOps
+[ec2-user@ip-172-31-30-81 test_app]$ cat practice.txt 
+DevOps DevSecOps DevSecAIOps
+DevOps DevSecOps DevSecAIOps
+[ec2-user@ip-172-31-30-81 test_app]$ sed 's/DecOps/Shell/' practice.txt 
+DevOps DevSecOps DevSecAIOps
+DevOps DevSecOps DevSecAIOps
+[ec2-user@ip-172-31-30-81 test_app]$ sed 's/DevOps/Shell/' practice.txt 
+Shell DevSecOps DevSecAIOps
+Shell DevSecOps DevSecAIOps
+[ec2-user@ip-172-31-30-81 test_app]$ sed 's/Shell/Cloud/' practice.txt 
+DevOps DevSecOps DevSecAIOps
+DevOps DevSecOps DevSecAIOps
+[ec2-user@ip-172-31-30-81 test_app]$ sed 's/DevOps/Cloud/' practice.txt 
+Cloud DevSecOps DevSecAIOps
+Cloud DevSecOps DevSecAIOps
+[ec2-user@ip-172-31-30-81 test_app]$ sed 's/DevOps/Cloud/g' practice.txt 
+Cloud DevSecOps DevSecAIOps
+Cloud DevSecOps DevSecAIOps
+[ec2-user@ip-172-31-30-81 test_app]$ sed -i 's/DevOps/Cloud/g' practice.txt 
+[ec2-user@ip-172-31-30-81 test_app]$ cat practice.txt 
+Cloud DevSecOps DevSecAIOps
+Cloud DevSecOps DevSecAIOps
+[ec2-user@ip-172-31-30-81 test_app]$ 
+
+
+debug mode:
+bash -x <filename.sh>
++command
+expected output
