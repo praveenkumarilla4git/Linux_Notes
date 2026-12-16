@@ -1,0 +1,82 @@
+script:
+
+#!/bin/bash
+
+echo "Starting Deployment"
+mkdir deployment
+echo "Installing application"
+
+output:
+Starting Deployment
+mkdir: cannot create directory ‘deployment’: File exists
+Installing application
+Deployment Completed
+++++++++++++++++++++++++++++++++++++
+when we have set -e in the beginign of the script.
+The script stops when mkdir fails so that the next steps will not run.
+assume deployment folder is already created.
+
+script:
+
+#!/bin/bash
+set -e
+echo "Starting Deployment"
+mkdir deployment
+echo "Installing application"
+output:
+Starting Deployment
+mkdir: cannot create directory ‘deployment’: File exists
+
+==============================================================
+set -x:	Displays commands as they execute (Debug)
+set -e: Exit when a command fails
+set -u: Treat unset variables as errors.
+
+===============================================================
+
+[ec2-user@ip-172-31-30-83 ~]$ cat utest.sh
+#!/bin/bash
+
+set -u
+
+echo "Starting Deployment"
+
+echo "Application: $app_name"
+
+echo "Deployment Completed"
+[ec2-user@ip-172-31-30-83 ~]$ sh utest.sh
+Starting Deployment
+utest.sh: line 7: app_name: unbound variable
+[ec2-user@ip-172-31-30-83 ~]$
+
+================================
+
+set -x:
+
+[ec2-user@ip-172-31-30-83 ~]$ cat xtest.sh
+#!/bin/bash
+
+set -x
+
+app="Jenkins"
+version="2.0"
+
+echo "Starting Deployment"
+echo "Application: $app"
+echo "Version: $version"
+mkdir -p deployment
+echo "Deployment Completed"
+[ec2-user@ip-172-31-30-83 ~]$ sh xtest.sh
++ app=Jenkins
++ version=2.0
++ echo 'Starting Deployment'
+Starting Deployment
++ echo 'Application: Jenkins'
+Application: Jenkins
++ echo 'Version: 2.0'
+Version: 2.0
++ mkdir -p deployment
++ echo 'Deployment Completed'
+Deployment Completed
+[ec2-user@ip-172-31-30-83 ~]$
+
