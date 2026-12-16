@@ -146,3 +146,12 @@ crontab: installing new crontab
 */2 * * * * echo "Cron executed at $(date)" >> /home/ec2-user/cron.log
 [root@ip-172-31-30-83 ~]#
 
+
+=============================================
+ssh -i batch06 ec2-user@ip-172-31-30-83
+yum install python 3.9
+yum install git
+
+Ip --> txt --> inventory.ini
+yum install python yum install git
+playbook 
